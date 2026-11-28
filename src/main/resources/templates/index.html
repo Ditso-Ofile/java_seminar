@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments :: pageHead('Home')}"></th:block>
+</head>
+<body id="page-top">
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<!-- Masthead -->
+<header class="masthead">
+    <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
+        <div class="text-center">
+            <h1 class="mx-auto my-0 text-uppercase">CityScope</h1>
+            <h2 class="text-white-50 mx-auto mt-2 mb-5">
+                Every Hungarian town and Budapest district — its county, its rank and how its population changed year by year.
+            </h2>
+            <a class="btn btn-primary" href="#about">Get started</a>
+        </div>
+    </div>
+</header>
+
+<!-- About + statistics -->
+<section class="about-section text-center" id="about">
+    <div class="container px-4 px-lg-5">
+        <div th:if="${param.logout}" class="alert alert-success">You have signed out successfully.</div>
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="text-white mb-4">Towns in numbers</h2>
+                <p class="text-white-50">
+                    Since 1990 the number of towns in Hungary has grown quickly; by 2019 it was close to 350.
+                    The data below comes from the Towns database: counties, towns and yearly population records.
+                </p>
+            </div>
+        </div>
+        <div class="row gx-4 gx-lg-5 justify-content-center mt-4 pb-5">
+            <div class="col-md-4 mb-4">
+                <div class="stat-number" th:text="${countyCount}">0</div>
+                <div class="stat-label">Counties</div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="stat-number" th:text="${townCount}">0</div>
+                <div class="stat-label">Towns &amp; districts</div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="stat-number" th:text="${#numbers.formatInteger(totalPopulation, 1, 'WHITESPACE')}">0</div>
+                <div class="stat-label" th:text="'People in towns, ' + ${latestYear}">People</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Largest towns -->
+<section class="projects-section bg-light" id="towns">
+    <div class="container px-4 px-lg-5">
+        <div class="text-center mb-5">
+            <h2 class="text-uppercase" style="letter-spacing:.3rem" th:text="'Largest towns in ' + ${latestYear}">Largest towns</h2>
+            <p class="text-black-50">The five most populous towns and districts in the latest recorded year.</p>
+        </div>
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-6 col-lg-4 mb-4" th:each="p, s : ${largestTowns}">
+                <div class="card h-100 py-4 border-0 shadow-sm text-center">
+                    <div class="card-body">
+                        <div class="text-primary fs-4 mb-2" th:text="'#' + ${s.count}">#1</div>
+                        <h4 class="text-uppercase m-0" th:text="${p.town.tname}">Town</h4>
+                        <hr class="my-3 mx-auto">
+                        <div class="small text-black-50" th:text="${p.town.county.cname} + ' county'">County</div>
+                        <div class="fw-bold mt-2" th:text="${#numbers.formatInteger(p.total, 1, 'WHITESPACE')} + ' people'">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-3">
+            <a class="btn btn-primary" th:href="@{/database}">Explore the database</a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact call to action -->
+<section class="signup-section" id="contact">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5">
+            <div class="col-md-10 col-lg-8 mx-auto text-center">
+                <i class="far fa-paper-plane fa-2x mb-2 text-white"></i>
+                <h2 class="text-white mb-4">Questions about a town?</h2>
+                <a class="btn btn-primary" th:href="@{/contact}">Send us a message</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<th:block th:replace="~{fragments :: footer}"></th:block>
+</body>
+</html>
