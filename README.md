@@ -84,4 +84,4 @@ curl -i -u cityadmin:PASSWORD -X POST http://localhost:8080/api/towns -H "Conten
 ```
 
 ## Author
-Mogajene Ditso Ofile (Neptun: HH0DUU)
+Mogajane Ditso Ofile (Neptun: HH0DUU)
