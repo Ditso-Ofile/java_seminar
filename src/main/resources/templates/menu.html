@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+    <nav th:fragment="menu">
+        <!-- Everyone can see it: -->
+        <a th:href="@{/}">Home</a>
+        <!-- Only logged in user -->
+        <span sec:authorize="isAuthenticated()"> | <a th:href="@{/user}">User</a></span>
+        <!-- Only ADMIN -->
+        <span sec:authorize="hasRole('ADMIN')"> | <a th:href="@{/admin}">Admin</a></span>
+        <!-- Visitor -->
+        <span sec:authorize="isAnonymous()"> | <a th:href="@{/register}">Register</a>|<a th:href="@{/login}">Login</a></span>
+        <!-- Only logged in user -->
+        <span sec:authorize="isAuthenticated()"> |
+            <form th:action="@{/logout}" method="post" style="display: inline">
+                <button type="submit">Logout</button>
+            </form>
+        </span>
+    </nav>
+</body>
+</html>
