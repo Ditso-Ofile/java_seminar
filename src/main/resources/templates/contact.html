@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments :: pageHead('Contact')}"></th:block>
+</head>
+<body class="inner-page">
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<header class="page-header">
+    <div class="container px-4">
+        <h1>Contact</h1>
+        <p>Send a message to the site owner. Messages are checked on the server and saved in the database.</p>
+    </div>
+</header>
+
+<main class="page-body">
+    <div class="container px-4 px-lg-5">
+        <div class="panel form-panel">
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+            <form th:action="@{/contact}" th:object="${contactMessage}" method="post" novalidate>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Your name</label>
+                    <input id="name" class="form-control" th:field="*{name}" maxlength="100">
+                    <div class="field-error" th:errors="*{name}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
+                    <input id="email" type="email" class="form-control" th:field="*{email}" maxlength="180">
+                    <div class="field-error" th:errors="*{email}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="subject" class="form-label">Subject</label>
+                    <input id="subject" class="form-control" th:field="*{subject}" maxlength="160">
+                    <div class="field-error" th:errors="*{subject}"></div>
+                </div>
+                <div class="mb-4">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" class="form-control" th:field="*{message}" maxlength="3000" rows="6"></textarea>
+                    <div class="field-error" th:errors="*{message}"></div>
+                </div>
+                <button class="btn btn-primary" type="submit"><i class="far fa-paper-plane me-2"></i>Send message</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments :: footer}"></th:block>
+</body>
+</html>
