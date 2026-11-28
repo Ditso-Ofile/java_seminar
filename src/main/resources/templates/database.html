@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments :: pageHead('Database')}"></th:block>
+</head>
+<body class="inner-page">
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<header class="page-header">
+    <div class="container px-4">
+        <h1>Database</h1>
+        <p>Three related tables: <b>counties</b>, <b>towns</b> and <b>populations</b>.
+            Every town belongs to a county, and every population record belongs to a town.</p>
+    </div>
+</header>
+
+<main class="page-body">
+    <div class="container px-4 px-lg-5">
+
+        <!-- 1. counties -->
+        <div class="panel">
+            <div class="panel-head">
+                <h2 class="panel-title"><i class="fas fa-map me-2 text-primary"></i>Counties</h2>
+                <span class="badge bg-primary" th:text="${counties.size()} + ' records'">0</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>ID</th><th>County</th><th class="text-end">Towns</th><th></th></tr></thead>
+                    <tbody>
+                    <tr th:each="c : ${counties}" th:classappend="${c.id == selectedCounty} ? 'table-active fw-bold'">
+                        <td th:text="${c.id}"></td>
+                        <td th:text="${c.cname}"></td>
+                        <td class="text-end" th:text="${townsPerCounty.get(c.cname) ?: 0}"></td>
+                        <td class="text-end"><a class="btn btn-outline-primary btn-sm text-nowrap" th:href="@{/database(county=${c.id}, year=${selectedYear})} + '#towns'"><i class="fas fa-arrow-down me-1"></i>Show towns</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2. towns -->
+        <div class="panel" id="towns">
+            <div class="panel-head">
+                <h2 class="panel-title"><i class="fas fa-city me-2 text-primary"></i>Towns<span th:if="${selectedCountyName}" th:text="' in ' + ${selectedCountyName}"></span></h2>
+                <form method="get" th:action="@{/database} + '#towns'" class="d-flex gap-2 align-items-center">
+                    <input type="hidden" name="year" th:value="${selectedYear}">
+                    <select name="county" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Filter by county">
+                        <option value="">All counties</option>
+                        <option th:each="c : ${counties}" th:value="${c.id}" th:text="${c.cname}"
+                                th:selected="${c.id == selectedCounty}"></option>
+                    </select>
+                    <span class="badge bg-primary text-nowrap" th:text="${towns.size()} + ' records'">0</span>
+                    <a th:if="${selectedCounty}" class="small text-nowrap" th:href="@{/database(year=${selectedYear})} + '#towns'">Show all</a>
+                </form>
+            </div>
+            <div class="table-responsive scroll-table">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>ID</th><th>Town</th><th>County</th><th>County seat</th><th>County-level rights</th></tr></thead>
+                    <tbody>
+                    <tr th:each="t : ${towns}">
+                        <td th:text="${t.id}"></td>
+                        <td th:text="${t.tname}"></td>
+                        <td th:text="${t.county != null ? t.county.cname : '—'}"></td>
+                        <td><span th:if="${t.countyseat}" class="badge bg-success">Yes</span><span th:unless="${t.countyseat}" class="text-muted">No</span></td>
+                        <td><span th:if="${t.countylevel}" class="badge bg-info text-dark">Yes</span><span th:unless="${t.countylevel}" class="text-muted">No</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. populations -->
+        <div class="panel" id="populations">
+            <div class="panel-head">
+                <h2 class="panel-title"><i class="fas fa-users me-2 text-primary"></i>Populations</h2>
+                <form method="get" th:action="@{/database} + '#populations'" class="d-flex gap-2 align-items-center">
+                    <input type="hidden" name="county" th:value="${selectedCounty}">
+                    <label for="year" class="small text-muted text-nowrap">Year</label>
+                    <select id="year" name="year" class="form-select form-select-sm" onchange="this.form.submit()">
+                        <option th:each="y : ${years}" th:value="${y}" th:text="${y}" th:selected="${y == selectedYear}"></option>
+                    </select>
+                </form>
+            </div>
+            <p class="small text-muted">The 25 largest towns in the selected year. Men = total − women.</p>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Town</th><th>Year</th><th class="text-end">Women</th><th class="text-end">Men</th><th class="text-end">Total</th></tr></thead>
+                    <tbody>
+                    <tr th:each="p : ${populations}">
+                        <td th:text="${p.town != null ? p.town.tname : p.townid}"></td>
+                        <td th:text="${p.ryear}"></td>
+                        <td class="text-end" th:text="${#numbers.formatInteger(p.women, 1, 'WHITESPACE')}"></td>
+                        <td class="text-end" th:text="${#numbers.formatInteger(p.men, 1, 'WHITESPACE')}"></td>
+                        <td class="text-end fw-bold" th:text="${#numbers.formatInteger(p.total, 1, 'WHITESPACE')}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments :: footer}"></th:block>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments :: pageHead('Chart')}"></th:block>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="inner-page">
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<header class="page-header">
+    <div class="container px-4">
+        <h1>Chart</h1>
+        <p>Chart.js charts built from live grouped queries on the Towns database.</p>
+    </div>
+</header>
+
+<main class="page-body">
+    <div class="container px-4 px-lg-5">
+        <div class="panel">
+            <h2 class="panel-title mb-3"><i class="fas fa-chart-bar me-2 text-primary"></i>Number of towns per county</h2>
+            <div class="chart-box"><canvas id="townsChart" aria-label="Number of towns per county"></canvas></div>
+        </div>
+
+        <div class="panel">
+            <h2 class="panel-title mb-1"><i class="fas fa-chart-line me-2 text-primary"></i>Total population of all towns by year</h2>
+            <p class="small text-muted">Part of the growth comes from new towns: a settlement is counted from the year after it became a town.</p>
+            <div class="chart-box"><canvas id="yearChart" aria-label="Total town population by year"></canvas></div>
+        </div>
+
+        <p id="chartError" class="field-error"></p>
+        <p class="small text-muted">Data endpoints: <code th:text="@{/api/chart/towns-by-county}"></code> and
+            <code th:text="@{/api/chart/population-by-year}"></code>.</p>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments :: footer}"></th:block>
+
+<script th:inline="javascript">
+    const townsUrl = /*[[@{/api/chart/towns-by-county}]]*/ '/api/chart/towns-by-county';
+    const yearUrl = /*[[@{/api/chart/population-by-year}]]*/ '/api/chart/population-by-year';
+    const themeColor = '#64a19d';
+
+    function load(url) {
+        return fetch(url).then(r => {
+            if (!r.ok) throw new Error('Could not load chart data');
+            return r.json();
+        });
+    }
+    function showError(e) { document.getElementById('chartError').textContent = e.message; }
+
+    load(townsUrl).then(d => new Chart(document.getElementById('townsChart'), {
+        type: 'bar',
+        data: { labels: d.labels, datasets: [{ label: 'Towns', data: d.values, backgroundColor: themeColor, borderRadius: 4 }] },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { ticks: { autoSkip: false, maxRotation: 60, minRotation: 45 } },
+                      y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    })).catch(showError);
+
+    load(yearUrl).then(d => new Chart(document.getElementById('yearChart'), {
+        type: 'line',
+        data: { labels: d.labels, datasets: [{ label: 'People', data: d.values, tension: .25, fill: true,
+                borderColor: '#000', backgroundColor: 'rgba(100, 161, 157, 0.25)' }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    })).catch(showError);
+</script>
+</body>
+</html>
