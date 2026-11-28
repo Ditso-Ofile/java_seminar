@@ -1,4 +1,11 @@
 target/
+/data/
+*.log
+.env
+password.txt
+application-secret.properties
 .idea/
-*.iml
-data/
+.vscode/
+.DS_Store
+
+desktop.ini
