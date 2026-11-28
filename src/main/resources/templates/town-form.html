@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments :: pageHead('Town form')}"></th:block>
+</head>
+<body class="inner-page">
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<header class="page-header">
+    <div class="container px-4">
+        <h1 th:text="${town.id == null ? 'Add town' : 'Edit town'}">Town</h1>
+    </div>
+</header>
+
+<main class="page-body">
+    <div class="container px-4 px-lg-5">
+        <div class="panel form-panel">
+            <form th:action="@{/crud/save}" th:object="${town}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="mb-3">
+                    <label for="tname" class="form-label">Town name</label>
+                    <input id="tname" class="form-control" th:field="*{tname}" maxlength="60" required>
+                    <div class="field-error" th:errors="*{tname}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="county" class="form-label">County</label>
+                    <select id="county" name="county.id" class="form-select" required>
+                        <option value="">Choose a county…</option>
+                        <option th:each="c : ${counties}" th:value="${c.id}" th:text="${c.cname}"
+                                th:selected="${town.county != null && town.county.id == c.id}"></option>
+                    </select>
+                    <div class="field-error" th:errors="*{county}"></div>
+                </div>
+                <div class="form-check mb-2">
+                    <input type="checkbox" id="countyseat" class="form-check-input" th:field="*{countyseat}">
+                    <label for="countyseat" class="form-check-label">County seat</label>
+                </div>
+                <div class="form-check mb-4">
+                    <input type="checkbox" id="countylevel" class="form-check-input" th:field="*{countylevel}">
+                    <label for="countylevel" class="form-check-label">Has county-level rights</label>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary" type="submit">Save town</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/crud}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments :: footer}"></th:block>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments :: pageHead('CRUD')}"></th:block>
+</head>
+<body class="inner-page">
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<header class="page-header">
+    <div class="container px-4">
+        <h1>Manage towns</h1>
+        <p>Create, read, update and delete records of the towns table. Admin only.</p>
+    </div>
+</header>
+
+<main class="page-body">
+    <div class="container px-4 px-lg-5">
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div class="panel">
+            <div class="panel-head">
+                <h2 class="panel-title"><i class="fas fa-city me-2 text-primary"></i>Towns</h2>
+                <a class="btn btn-primary btn-sm" th:href="@{/crud/new}"><i class="fas fa-plus me-1"></i> Add town</a>
+            </div>
+            <form method="get" th:action="@{/crud}" class="d-flex gap-2 align-items-center mb-3" role="search">
+                <div class="input-group input-group-sm search-form">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    <input type="search" name="q" class="form-control" th:value="${q}" id="townSearch"
+                           placeholder="Search by town, county or ID" aria-label="Search towns" autofocus>
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </div>
+                <a th:if="${q != null and !q.isEmpty()}" class="small text-nowrap" th:href="@{/crud}">Clear</a>
+                <span class="badge bg-primary text-nowrap ms-auto" th:text="${towns.size()} + ' towns'">0</span>
+            </form>
+            <p th:if="${towns.isEmpty()}" class="text-muted mb-0">No town matches "<span th:text="${q}"></span>".</p>
+            <div class="table-responsive scroll-table" th:unless="${towns.isEmpty()}">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>ID</th><th>Town</th><th>County</th><th>County seat</th><th>County-level</th><th class="text-end">Actions</th></tr></thead>
+                    <tbody>
+                    <tr th:each="t : ${towns}">
+                        <td th:text="${t.id}"></td>
+                        <td th:text="${t.tname}"></td>
+                        <td th:text="${t.county != null ? t.county.cname : '—'}"></td>
+                        <td th:text="${t.countyseat} ? 'Yes' : 'No'"></td>
+                        <td th:text="${t.countylevel} ? 'Yes' : 'No'"></td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-2">
+                                <a class="btn btn-outline-secondary btn-sm" th:href="@{/crud/edit/{id}(id=${t.id})}"><i class="fas fa-pen"></i> Edit</a>
+                                <form th:action="@{/crud/delete/{id}(id=${t.id})}" method="post" class="m-0">
+                                    <button class="btn btn-outline-danger btn-sm" type="submit"
+                                            th:attr="data-confirm='Delete ' + ${t.tname} + ' and its population records?'"><i class="fas fa-trash"></i> Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <p class="small text-muted">Deleting a town also deletes its rows in the populations table.</p>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments :: footer}"></th:block>
+</body>
+</html>
