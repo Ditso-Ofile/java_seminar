@@ -1,0 +1,74 @@
+/* CityScope additions on top of the Grayscale theme (grayscale.css) */
+
+/* Inner pages: room for the fixed navbar, theme-coloured page header */
+.inner-page { background: #f7f7f7; }
+.page-header {
+    padding: 8rem 0 3rem;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.6) 100%), url("../assets/img/bg-masthead.jpg") center / cover;
+    color: #fff;
+    text-align: center;
+}
+.page-header h1 {
+    font-family: "Varela Round", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.4rem;
+    font-size: 2.2rem;
+    margin: 0;
+}
+.page-header p { color: rgba(255, 255, 255, 0.6); margin: 0.75rem auto 0; max-width: 680px; }
+.page-body { padding: 3rem 0 4rem; }
+
+/* Home page statistics on the dark "about" section */
+.stat-number {
+    font-family: "Varela Round", sans-serif;
+    font-size: 2.6rem;
+    color: #64a19d;
+    line-height: 1.1;
+}
+.stat-label { text-transform: uppercase; letter-spacing: 0.15rem; font-size: 0.8rem; color: rgba(255, 255, 255, 0.5); }
+
+/* Cards and tables */
+.panel {
+    background: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.06);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+.panel-title {
+    font-family: "Varela Round", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.15rem;
+    font-size: 1.1rem;
+    margin: 0;
+}
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+.scroll-table { max-height: 460px; overflow: auto; }
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+    color: #6c757d;
+    position: sticky;
+    top: 0;
+    background: #fff;
+}
+.form-panel { max-width: 640px; margin: 0 auto; }
+.form-panel.narrow { max-width: 440px; }
+.field-error { color: #b02a37; font-size: 0.875rem; margin-top: 0.25rem; }
+.chart-box { position: relative; height: 380px; }
+
+/* Footer with the creators' names */
+.site-footer { padding: 2rem 0; }
+.site-footer strong { color: #fff; }
+
+/* Jump links (#towns, #populations) stop below the fixed navbar */
+.panel[id] { scroll-margin-top: 6rem; }
+.search-form { max-width: 420px; flex: 1 1 260px; }
